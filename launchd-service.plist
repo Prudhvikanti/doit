@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.ollama.server</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/prudhvi1/flder/keep-server-running.sh</string>
+        <string>monitor</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/Users/prudhvi1/flder/server.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/prudhvi1/flder/server-error.log</string>
+    <key>WorkingDirectory</key>
+    <string>/Users/prudhvi1/flder</string>
+</dict>
+</plist>
+

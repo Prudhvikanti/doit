@@ -1,0 +1,43 @@
+[build]
+  publish = "."
+  command = "echo 'No build step required'"
+
+# Netlify Functions (Serverless)
+[functions]
+  directory = "netlify-functions"
+
+# Redirects to Netlify Functions
+[[redirects]]
+  from = "/api/prompt"
+  to = "/.netlify/functions/ai-proxy"
+  status = 200
+
+[[redirects]]
+  from = "/api/models"
+  to = "/.netlify/functions/ai-proxy"
+  status = 200
+
+[[redirects]]
+  from = "/ai-health"
+  to = "/.netlify/functions/ai-proxy"
+  status = 200
+
+[[redirects]]
+  from = "/ai-chat"
+  to = "/.netlify/functions/ai-proxy"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/hostinger-ai-integration.php"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, POST, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type, Authorization"

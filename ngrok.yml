@@ -1,0 +1,9 @@
+version: "2"
+authtoken_from_env: true
+tunnels:
+  ollama-server:
+    proto: http
+    addr: 8080
+    subdomain: ollama-server-$(date +%s)
+    inspect: false
+

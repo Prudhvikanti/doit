@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your AI Model - HTTPS</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 { 
+            color: #333; 
+            text-align: center; 
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        input { 
+            padding: 15px; 
+            margin: 10px 5px; 
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            width: 70%;
+        }
+        button { 
+            padding: 15px 25px; 
+            margin: 10px 5px; 
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #5a6fd8;
+        }
+        #response { 
+            background: #f8f9fa; 
+            padding: 20px; 
+            margin-top: 20px; 
+            border-radius: 8px; 
+            border-left: 4px solid #667eea;
+            min-height: 50px;
+        }
+        .loading {
+            color: #667eea;
+            font-style: italic;
+        }
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+        .success {
+            color: #155724;
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Your AI Model</h1>
+        <p class="subtitle">Powered by ONEIT 28B - Secure HTTPS Connection</p>
+        
+        <div style="text-align: center;">
+            <input type="text" id="prompt" placeholder="Ask your AI model anything..." autocomplete="off">
+            <button onclick="sendPrompt()">Send</button>
+        </div>
+        
+        <div id="response">Ready to help! Ask me anything...</div>
+    </div>
+
+    <script>
+    async function sendPrompt() {
+        const prompt = document.getElementById('prompt').value.trim();
+        if (!prompt) {
+            alert('Please enter a question!');
+            return;
+        }
+        
+        const responseDiv = document.getElementById('response');
+        responseDiv.innerHTML = '<div class="loading">🤔 Thinking...</div>';
+        
+        try {
+            const response = await fetch('/api/prompt', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({prompt: prompt})
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            
+            if (data.response) {
+                responseDiv.innerHTML = `<div class="success">${data.response}</div>`;
+            } else {
+                responseDiv.innerHTML = '<div class="error">No response received</div>';
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            responseDiv.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+        }
+    }
+    
+    // Allow Enter key to send
+    document.getElementById('prompt').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            sendPrompt();
+        }
+    });
+    </script>
+</body>
+</html>

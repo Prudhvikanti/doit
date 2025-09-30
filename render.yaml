@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ollama-cloud-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node cloud-backend.js
+    envVars:
+      - key: LOCAL_OLLAMA_URL
+        value: http://localhost:11434
+      - key: DEFAULT_MODEL
+        value: fghjmkkk/oneit32b:latest
+      - key: NODE_ENV
+        value: production
+

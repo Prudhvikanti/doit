@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "name": "ollama-ai-tunnel",
+  "builds": [
+    {
+      "src": "vercel-production.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "vercel-production.js"
+    }
+  ],
+  "env": {
+    "LOCAL_OLLAMA_URL": "http://10.28.47.130:4000",
+    "DEFAULT_MODEL": "fghjmkkk/oneit28b:latest"
+  },
+  "functions": {
+    "vercel-production.js": {
+      "maxDuration": 60
+    }
+  }
+}
