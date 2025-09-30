@@ -4,7 +4,7 @@
   "description": "Express server with Ollama LLM integration",
   "main": "server.js",
   "scripts": {
-    "start": "NODE_ENV=production node railway-oneit28b-real.js",
+    "start": "NODE_ENV=production node railway-oneit28b-final.js",
     "dev": "NODE_ENV=development nodemon server.js",
     "dev:watch": "NODE_ENV=development nodemon --watch server.js --watch public/ server.js",
     "dev:debug": "NODE_ENV=development node --inspect server.js",
@@ -26,7 +26,8 @@
     "cors": "^2.8.5",
     "express": "^4.18.2",
     "http-proxy-middleware": "^3.0.5",
-    "pm2": "^5.3.0"
+    "pm2": "^5.3.0",
+    "node-fetch": "^3.3.2"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"

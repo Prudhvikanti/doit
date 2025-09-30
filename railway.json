@@ -4,7 +4,7 @@
     "builder": "NIXPACKS"
   },
   "deploy": {
-    "startCommand": "node railway-oneit28b-real.js",
+    "startCommand": "node railway-oneit28b-final.js",
     "healthcheckPath": "/api/health",
     "healthcheckTimeout": 30000,
     "restartPolicyType": "ON_FAILURE",
