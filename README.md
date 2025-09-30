@@ -148,3 +148,4 @@ ollama pull codellama
 ollama pull mistral
 ollama pull neural-chat
 ```
+# flider
