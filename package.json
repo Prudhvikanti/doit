@@ -4,7 +4,7 @@
   "description": "Express server with Ollama LLM integration",
   "main": "server.js",
   "scripts": {
-    "start": "NODE_ENV=production node server.js",
+    "start": "NODE_ENV=production node railway-server.js",
     "dev": "NODE_ENV=development nodemon server.js",
     "dev:watch": "NODE_ENV=development nodemon --watch server.js --watch public/ server.js",
     "dev:debug": "NODE_ENV=development node --inspect server.js",
